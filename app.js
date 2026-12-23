@@ -2,6 +2,7 @@
 // The liquid metal belongs to the opening, the about and the contact. Between two
 // projects it only bursts through the screen, covers everything and is gone.
 import { PROJECTS, LAST, ABOUT, stage, canvas, run, clamp, smooth, mix, isSmall, reduced } from './content.js';
+import { sound } from './sound.js';
 
 /* ---------- content of this version: big numbers on the right ---------- */
 
@@ -540,13 +541,14 @@ let second = 0, watched = 0;
 const hit = { at: -9, last: -9, power: 0, flash: 0 };
 let heat = 0, expose = 1; // many hits in a row turn the light down
 let lastHere = 0, blip = 4; // when the next small glitch comes
-function strike(now, power = 1) {
+function strike(now, power = 1, at = lastHere) {
   // bright hits stay at least 1.2 s apart, so fast scrolling never strobes
   const calm = now - hit.last < 1.2;
   hit.flash = reduced || calm ? 0 : power;
   if (hit.flash) hit.last = now;
   heat += power;
   hit.at = now; hit.power = reduced ? 0 : calm ? Math.min(power, .35) : power;
+  sound.hit(calm ? Math.min(power, .35) : power, at, hit.power > .9 && !!project(at));
 }
 document.querySelector('.cta').addEventListener('pointerenter', () => strike(performance.now() / 1000, .45));
 
@@ -561,7 +563,7 @@ run({
 
     const q = clamp(p, 0, LAST), k = Math.min(LAST - 1, Math.floor(q)), f = q - k;
     if (before < -.22 && p >= -.22) strike(s, 1);
-    if (p >= 0 && before >= 0 && Math.floor(before + .5) !== Math.floor(p + .5)) strike(s, 1);
+    if (p >= 0 && before >= 0 && Math.floor(before + .5) !== Math.floor(p + .5)) strike(s, 1, clamp(Math.floor(p + .5), 0, LAST));
     speed += (Math.min(3, Math.abs(p - before) / Math.max(dt, .001)) - speed) * Math.min(1, dt * 8); before = p;
     heat *= Math.exp(-dt * .9); const aim = 1 / (1 + Math.max(0, heat - 1.05) * 2.4 + Math.max(0, speed - 1.1) * 1.8);
     expose += (aim - expose) * Math.min(1, dt * (aim < expose ? 14 : 1.4));
@@ -608,8 +610,10 @@ run({
     // the demo starts over each time you arrive
     if (here === STEALTH) { if (since > .3) watched += dt; drawDesk(watched); } else watched = 0;
     // the second half waits for the first, then lands
+    const waited = second;
     second = here === SECOND && Math.abs(p - SECOND) < .06 && since > .45 ? Math.min(4, second + dt) : Math.max(0, second - dt * 6);
     if (here !== SECOND) second = 0;
+    if (waited < .72 && second >= .72) sound.hit(.6, SECOND);
     const land = reduced ? (second ? 1 : 0) : smooth(.55, .85, second), under = small ? -.4 : -.612;
     gl.uniform4f(U.uWordC, land, (1 + (1 - land) * (1 - land) * 1.6) * size(SECOND), under, wide);
     bindTex(U, 'uTextC', words.at(-1), 5);
@@ -638,6 +642,7 @@ run({
     gl.uniform1f(U.uCode, Math.min(.8, kick * .8 + dive * .3 + (here === ABOUT ? .5 : 0))); gl.uniform1f(U.uCell, 13 * cv.width / cv.clientWidth);
     gl.uniform3f(U.uTintA, ...tintA); gl.uniform3f(U.uTintB, ...tintB); fill();
 
+    sound.frame({ metal: grow, dive, speed, here, dt, at: q, divider: here === STEALTH && !reduced ? divider(watched) : null });
     hud({ i: here, rest: Math.abs(p - Math.round(p)), since, dt, wide, small, dolly: 7.4 + start * 2.5 - kick * .5, form, tintA, tintB, start, at, half, tilt, project: project(here), high: high(here), size: size(here), under });
   },
 });
