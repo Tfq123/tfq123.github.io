@@ -1,14 +1,14 @@
 // The content, the language button and the scroll.
 const t = (en, es) => (en === es ? en : `<span lang="en">${en}</span><span lang="es">${es}</span>`);
 const M = 'media/';
-const GH = 'https://github.com/notsagxyz/';
+const GH = 'https://github.com/notsaggs/';
 const by = (x) => [t('Made with', 'Hecho con'), x];
 
 export const PROJECTS = [
   { id: 'bugoblin', word: ['bug', 'oblin'], name: 'Bugoblin', video: M + 'bugoblin.mp4', img: M + 'bugoblin.webp', extra: ['bugoblin-1', 'bugoblin-2'],
     text: t('A goblin that breaks your site before your users do. A Chrome extension that clicks everything and leaves you a report with every bug.', 'Un goblin que rompe tu web antes que tus usuarios. Una extensión de Chrome que hace clic en todo y te deja un reporte con cada bug.'),
     facts: [[t('Runs in', 'Corre en'), 'Chrome'], by('JavaScript')],
-    links: [[t('Play with him', 'Jugar con él'), 'https://notsagxyz.github.io/bugoblin/'], [t('Code', 'Código'), GH + 'bugoblin']] },
+    links: [[t('Play with him', 'Jugar con él'), 'https://notsaggs.github.io/bugoblin/'], [t('Code', 'Código'), GH + 'bugoblin']] },
   { id: 'castaways', word: ['cast', 'aways'], name: 'Castaways Recompiled', video: M + 'castaways.mp4', img: M + 'castaways.webp', extra: ['castaways-1', 'castaways-2', 'castaways-3'],
     text: t('The Sims 2: Castaway for Wii, running natively on Windows. No emulator. You bring your own disc.', 'The Sims 2: Castaway, de Wii, corriendo nativo en Windows. Sin emulador. El disco lo ponés vos.'),
     facts: [[t('From', 'De'), 'Wii'], [t('To', 'A'), 'Windows'], [t('Speed', 'Velocidad'), '144 FPS'], by('C++')],
@@ -53,7 +53,7 @@ function page() {
   document.body.insertAdjacentHTML('afterbegin', `
   <header class="top">
     <a class="brand" href="./">notsag</a>
-    <div><a href="https://github.com/notsagxyz">GitHub</a>${ABOUT ? `<a href="#about" id="to-about">${t('About', 'Sobre mí')}</a>` : ''}<a href="#contact" id="to-contact">${t('Contact', 'Contacto')}</a><button type="button" id="lang"></button></div>
+    <div><a href="https://github.com/notsaggs">GitHub</a>${ABOUT ? `<a href="#about" id="to-about">${t('About', 'Sobre mí')}</a>` : ''}<a href="#contact" id="to-contact">${t('Contact', 'Contacto')}</a><button type="button" id="lang"></button></div>
   </header>
   <main id="track"><div id="stage">
     <section class="panel hero">
@@ -74,7 +74,7 @@ function page() {
     <section class="panel contact" id="contact">
       <div><p class="lead">${t('Got a game to port, a bug to hunt or an idea?', '¿Tenés un juego para portar, un bug para cazar o una idea?')}</p>
         <a class="cta" href="mailto:gastonmaid2018@gmail.com">${t('Contact me', 'Contactame')}</a><span class="mail">gastonmaid2018@gmail.com</span></div>
-      <p class="side links"><a href="https://github.com/notsagxyz">GitHub</a><a href="https://ko-fi.com/notsag">Ko-fi</a></p>
+      <p class="side links"><a href="https://github.com/notsaggs">GitHub</a><a href="https://ko-fi.com/notsag">Ko-fi</a></p>
     </section>
   </div></main>`);
   const root = document.documentElement, button = document.getElementById('lang');
